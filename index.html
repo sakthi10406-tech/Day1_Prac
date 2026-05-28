@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>CampusFest 2026</title>
+
+    <link rel="stylesheet" href="styles.css">
+
+</head>
+
+<body>
+
+    <header>
+
+        <h1>CampusFest 2026</h1>
+
+        <p>College Technical and Cultural Event</p>
+
+        <nav>
+
+            <a href="#about">About</a>
+            <a href="#events">Events</a>
+            <a href="#register">Register</a>
+            <a href="#video">Video</a>
+            <a href="#contact">Contact</a>
+
+        </nav>
+
+    </header>
+
+    <!-- ABOUT -->
+
+    <section id="about">
+
+        <div class="box">
+
+            <h2>About Event</h2>
+
+            <p>
+                CampusFest is conducted for students to participate
+                in coding, gaming, dance and technical competitions.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- EVENTS -->
+
+    <section id="events">
+
+        <h2>Events</h2>
+
+        <div class="card-container">
+
+            <div class="card">
+
+                <img src="https://picsum.photos/250/150?1">
+
+                <h3>Coding Contest</h3>
+
+                <p>Programming competition for students.</p>
+
+            </div>
+
+            <div class="card">
+
+                <img src="https://picsum.photos/250/150?2">
+
+                <h3>Gaming Tournament</h3>
+
+                <p>Participate and win exciting prizes.</p>
+
+            </div>
+
+            <div class="card">
+
+                <img src="https://picsum.photos/250/150?3">
+
+                <h3>Project Expo</h3>
+
+                <p>Show your innovative projects.</p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- REGISTER -->
+
+    <section id="register">
+
+        <h2>Student Registration</h2>
+
+        <form id="myForm">
+
+            <label>Name</label>
+
+            <input type="text" id="name" required>
+
+            <label>Email</label>
+
+            <input type="email" id="email" required>
+
+            <label>Select Event</label>
+
+            <select id="event">
+
+                <option value="">Choose</option>
+                <option>Coding Contest</option>
+                <option>Gaming Tournament</option>
+                <option>Project Expo</option>
+
+            </select>
+
+            <label>Phone Number</label>
+
+            <input type="text" id="phone">
+
+            <label>Message</label>
+
+            <textarea id="text" rows="4"></textarea>
+
+            <button type="submit">
+                Register
+            </button>
+
+            <p id="message"></p>
+
+        </form>
+
+    </section>
+
+    <!-- VIDEO -->
+
+    <section id="video">
+
+        <h2>Event Video</h2>
+
+        <video controls>
+
+            <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+
+        </video>
+
+    </section>
+
+    <!-- LOCATION -->
+
+    <section>
+
+        <h2>Location</h2>
+
+        <div class="location">
+
+            <button onclick="getLocation()">
+                Find Location
+            </button>
+
+            <p id="result"></p>
+
+        </div>
+
+    </section>
+
+    <!-- CONTACT -->
+
+    <section id="contact">
+
+        <div class="box">
+
+            <h2>Contact</h2>
+
+            <p>Email : campusfest@gmail.com</p>
+
+            <p>Phone : 9876543210</p>
+
+        </div>
+
+    </section>
+
+    <footer>
+
+        <p>
+            © 2026 CampusFest
+        </p>
+
+    </footer>
+
+    <script>
+
+        document.getElementById("myForm")
+        .addEventListener("submit", function(e){
+
+            e.preventDefault();
+
+            let name =
+            document.getElementById("name").value;
+
+            let phone =
+            document.getElementById("phone").value;
+
+            let event =
+            document.getElementById("event").value;
+
+            if(phone.length != 10){
+
+                alert("Enter valid phone number");
+                return;
+
+            }
+
+            document.getElementById("message")
+            .innerHTML =
+            name +
+            " registered successfully for " +
+            event;
+
+            localStorage.setItem("student", name);
+
+        });
+
+        window.onload = function(){
+
+            let saved =
+            localStorage.getItem("student");
+
+            if(saved){
+
+                document.getElementById("name").value = saved;
+
+            }
+
+        };
+
+        function getLocation(){
+
+            if(navigator.geolocation){
+
+                navigator.geolocation.getCurrentPosition(function(position){
+
+                    document.getElementById("result")
+                    .innerHTML =
+                    "Latitude : " +
+                    position.coords.latitude +
+                    "<br>Longitude : " +
+                    position.coords.longitude;
+
+                });
+
+            }
+
+        }
+
+    </script>
+
+</body>
+
+</html>
